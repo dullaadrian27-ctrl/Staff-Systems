@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 03 — Staff Systems | CEO Table Resource Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--pd:#3C3489;--pm:#6B68B8;--p:#9895D3;--pl:#EEEDFE;--g:#D09963;--gl:#FAF3E8;--gd:#A8742D;--w:#FFFFFF;--off:#F8F7FF;--ch:#2D2B3D;--gr:#6B6B8A;--lgt:#E8E7F5;--grn:#0F6E56;--grnl:#E1F5EE;--red:#B03030;--redl:#FFF0F0;--amb:#C07820;--ambl:#FFF5E0;--fd:'Playfair Display',serif;--fb:'DM Sans',sans-serif;--r:12px;--rs:8px;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}body{font-family:var(--fb);background:var(--off);color:var(--ch);line-height:1.65;}
+.bar{position:sticky;top:0;z-index:200;background:var(--pd);padding:.65rem 2rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px rgba(60,52,137,.4);}
+.bar-brand{font-family:var(--fd);font-style:italic;color:var(--w);font-size:1rem;}.bar-brand span{color:var(--g);}
+.bar-r{display:flex;align-items:center;gap:.65rem;}
+.bar-prog{background:rgba(255,255,255,.1);border-radius:20px;padding:.28rem .8rem;font-size:.72rem;color:var(--w);font-weight:500;}.bar-prog strong{color:var(--g);}
+.btn-pdf{background:var(--g);color:var(--pd);border:none;border-radius:var(--rs);padding:.38rem .85rem;font-family:var(--fb);font-size:.74rem;font-weight:600;cursor:pointer;transition:all .2s;}.btn-pdf:hover{background:var(--gd);color:var(--w);}
+.hero{background:linear-gradient(135deg,var(--pd) 0%,var(--pm) 55%,var(--p) 100%);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(208,153,99,.18) 0%,transparent 70%);pointer-events:none;}
+.h-eye{font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:.55rem;}
+.h-title{font-family:var(--fd);font-style:italic;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--w);line-height:1.2;margin-bottom:.55rem;}.h-title em{font-style:normal;color:var(--g);}
+.h-sub{font-size:.88rem;color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 1.75rem;line-height:1.7;}
+.op-wrap{max-width:420px;margin:0 auto;}.op-row{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:.4rem;}.op-row strong{color:var(--g);}
+.op-track{height:5px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}.op-fill{height:100%;background:linear-gradient(90deg,var(--g),#F0C080);border-radius:10px;transition:width .5s;width:0%;}
+.nav-tabs{background:var(--w);border-bottom:2px solid var(--lgt);display:flex;overflow-x:auto;padding:0 1.5rem;position:sticky;top:52px;z-index:100;box-shadow:0 2px 8px rgba(60,52,137,.06);}
+.nav-tab{flex-shrink:0;padding:.85rem 1.1rem;font-size:.78rem;font-weight:500;color:var(--gr);border-bottom:2.5px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:.4rem;}
+.nav-tab:hover{color:var(--pd);}.nav-tab.active{color:var(--pd);border-bottom-color:var(--pd);font-weight:600;}
+.nt-num{width:18px;height:18px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;}.panel{display:none;}.panel.active{display:block;}
+.rc{background:var(--w);border-radius:var(--r);border:1px solid var(--lgt);box-shadow:0 2px 12px rgba(60,52,137,.06);margin-bottom:2rem;overflow:hidden;}
+.rch{background:var(--pl);padding:1.1rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--lgt);}
+.rch-eye{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--p);margin-bottom:3px;}
+.rch-title{font-family:var(--fd);font-size:1.2rem;font-weight:600;color:var(--pd);}
+.rch-desc{font-size:.82rem;color:var(--gr);margin-top:4px;line-height:1.5;}
+.rch-tag{flex-shrink:0;font-size:.62rem;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--grnl);color:var(--grn);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
+.lav{background:var(--pl);padding:.5rem 1.5rem;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pd);border-top:1px solid var(--lgt);}
+.rcb{padding:1.5rem;}
+.callout{border:1.5px solid var(--g);border-radius:var(--rs);background:var(--gl);padding:.85rem 1.1rem;margin-bottom:1.1rem;}
+.cl{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:3px;}
+.callout p{font-size:.83rem;color:var(--gd);line-height:1.6;}
+.quote{background:var(--pd);border-radius:var(--rs);padding:1rem 1.25rem;margin-bottom:1.1rem;}
+.quote p{font-family:var(--fd);font-style:italic;color:var(--w);font-size:.9rem;line-height:1.6;}
+.qa{margin-top:.38rem;font-size:.63rem;color:var(--g);font-weight:600;}
+.fg{margin-bottom:1rem;}.fl{font-size:.66rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--p);display:block;margin-bottom:.35rem;}
+.fi,.ta{width:100%;border:1.5px solid var(--lgt);border-radius:var(--rs);padding:.5rem .8rem;font-family:var(--fb);font-size:.85rem;color:var(--ch);background:var(--off);outline:none;transition:all .2s;}
+.fi:focus,.ta:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(152,149,211,.14);background:var(--w);}
+.fi::placeholder,.ta::placeholder{color:#C0BEE0;}.ta{resize:vertical;min-height:58px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+/* eval table */
+.eval-row{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:.5rem;padding:.6rem .75rem;border-bottom:1px solid var(--lgt);align-items:center;font-size:.82rem;}
+.eval-row:last-child{border-bottom:none;}
+.eval-hdr{background:var(--pd);border-radius:var(--rs);margin-bottom:.5rem;}
+.eval-hdr .eval-row{color:var(--w);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.score-btn{width:28px;height:28px;border-radius:50%;border:2px solid var(--lgt);background:var(--w);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+.score-btn.s1.sel{background:#B03030;border-color:#B03030;color:var(--w);}
+.score-btn.s2.sel{background:var(--amb);border-color:var(--amb);color:var(--w);}
+.score-btn.s3.sel{background:#1560A0;border-color:#1560A0;color:var(--w);}
+.score-btn.s4.sel{background:var(--grn);border-color:var(--grn);color:var(--w);}
+/* pip stages */
+.pip-stage{background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);margin-bottom:.75rem;}
+.pip-stage-hdr{display:flex;align-items:center;gap:.65rem;margin-bottom:.65rem;}
+.pip-num{width:28px;height:28px;border-radius:50%;background:var(--pd);color:var(--w);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pip-title{font-weight:600;font-size:.9rem;color:var(--ch);}
+.pip-time{font-size:.72rem;color:var(--gr);}
+/* onboarding timeline */
+.onb-step{display:flex;gap:.85rem;margin-bottom:1.1rem;}
+.onb-dot{width:32px;height:32px;border-radius:50%;background:var(--pd);color:var(--w);font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.onb-content{flex:1;}
+.onb-title{font-weight:600;font-size:.9rem;color:var(--ch);margin-bottom:.35rem;}
+.onb-line{height:100%;width:2px;background:var(--lgt);margin:0 auto;}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--grn);color:var(--w);font-size:.78rem;font-weight:600;padding:.55rem 1.1rem;border-radius:20px;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;z-index:999;}.toast.show{opacity:1;transform:translateY(0);}
+footer{background:var(--pd);text-align:center;padding:1.1rem;font-size:.7rem;color:rgba(255,255,255,.4);}footer a{color:var(--g);text-decoration:none;}
+@media print{.bar,.nav-tabs,.btn-pdf,.toast{display:none!important;}.panel{display:block!important;}.hero{background:var(--pd)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+@media(max-width:580px){.two,.three{grid-template-columns:1fr;}.wrap{padding:1.25rem 1rem 3rem;}.eval-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-brand">Consulting with <span>AJR</span></div>
+  <div class="bar-r">
+    <div class="bar-prog">Progress: <strong id="hdr-pct">0%</strong></div>
+    <button class="btn-pdf" onclick="window.print()">⬇ Save PDF</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="h-eye">CEO Table · Resource Library · Section 03</div>
+  <h1 class="h-title">Staff <em>Systems</em></h1>
+  <p class="h-sub">Evaluation templates, PIP guide, and onboarding SOPs. Your team is your business. These tools make your standards reproducible — with or without you in the room.</p>
+  <div class="op-wrap">
+    <div class="op-row"><span>Section completion</span><strong id="op-count">0 of 3 resources</strong></div>
+    <div class="op-track"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+</section>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="show(0)"><span class="nt-num">1</span>Staff Evaluation Template</div>
+  <div class="nav-tab" onclick="show(1)"><span class="nt-num">2</span>Performance Improvement Plan</div>
+  <div class="nav-tab" onclick="show(2)"><span class="nt-num">3</span>Onboarding SOP</div>
+</nav>
+
+<main class="wrap">
+
+<!-- RESOURCE 1: EVALUATION -->
+<div class="panel active" id="p0">
+<div class="rc">
+  <div class="rch">
+    <div><div class="rch-eye">Resource 3.1 · Staff Systems</div><div class="rch-title">Staff Evaluation Template</div><div class="rch-desc">A structured, consistent way to evaluate every team member across the same criteria. No more evaluations that feel different from person to person.</div></div>
+    <div class="rch-tag">Quarterly</div>
+  </div>
+  <div class="rcb">
+    <div class="quote"><p>"Your team deserves to know where they stand. Not through vague hints or ignored behavior — through clear, honest, documented feedback delivered with care. That is what a real leader does."</p><div class="qa">— Aliya Johnson-Roberts, AJR Consulting</div></div>
+    <div class="callout"><div class="cl">Scoring guide</div><p><strong>1 — Needs Immediate Improvement:</strong> Performance is below standard and requires a plan. &nbsp;<strong>2 — Developing:</strong> Inconsistent; showing growth but not yet reliable. &nbsp;<strong>3 — Meets Standard:</strong> Consistently performs at the expected level. &nbsp;<strong>4 — Exceeds Standard:</strong> Goes above and beyond; a model for others.</p></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Staff + Evaluation Info</div>
+    <div class="three"><div class="fg" style="margin:0;"><label class="fl">Staff member name</label><input class="fi" type="text" placeholder="Full name" data-key="ev-name"></div><div class="fg" style="margin:0;"><label class="fl">Role / Title</label><input class="fi" type="text" placeholder="e.g. Lead Teacher, Infant Room" data-key="ev-role"></div><div class="fg" style="margin:0;"><label class="fl">Evaluation date</label><input class="fi" type="text" placeholder="e.g. July 1, 2026" data-key="ev-date"></div></div>
+    <div class="two"><div class="fg" style="margin:0;"><label class="fl">Evaluation period</label><input class="fi" type="text" placeholder="e.g. April 1 – June 30, 2026" data-key="ev-period"></div><div class="fg" style="margin:0;"><label class="fl">Evaluator name</label><input class="fi" type="text" placeholder="Your name / director name" data-key="ev-by"></div></div>
+
+    <div class="lav" style="margin:1rem -1.5rem 1rem;padding-left:1.5rem;">Performance Ratings — Score Each Area 1–4</div>
+
+    <div class="eval-hdr"><div class="eval-row"><div>Competency Area</div><div style="text-align:center;">1<br><span style="font-size:.6rem;opacity:.7;">Needs Work</span></div><div style="text-align:center;">2<br><span style="font-size:.6rem;opacity:.7;">Developing</span></div><div style="text-align:center;">3<br><span style="font-size:.6rem;opacity:.7;">Meets</span></div><div style="text-align:center;">4<br><span style="font-size:.6rem;opacity:.7;">Exceeds</span></div></div></div>
+
+    <div id="eval-body" style="border:1px solid var(--lgt);border-radius:var(--rs);overflow:hidden;margin-bottom:1.25rem;"></div>
+    <div style="background:var(--pd);border-radius:var(--rs);padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+      <span style="font-size:.88rem;font-weight:600;color:var(--w);">Overall Score</span>
+      <span style="font-family:var(--fd);font-size:1.4rem;font-weight:700;color:var(--g);" id="ev-score">—</span>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Narrative Evaluation</div>
+    <div class="fg"><label class="fl">Key strengths observed this evaluation period</label><textarea class="ta" placeholder="Be specific — what did this person do well? Cite examples where possible." data-key="ev-strengths"></textarea></div>
+    <div class="fg"><label class="fl">Areas requiring growth or improvement</label><textarea class="ta" placeholder="Be direct and specific. Vague feedback does not help anyone grow." data-key="ev-growth"></textarea></div>
+    <div class="fg"><label class="fl">Goals for the next evaluation period (2–3 specific, measurable goals)</label><textarea class="ta" placeholder="e.g. 1. Complete all required training hours by September 30. 2. Reduce attendance incidents to no more than 2 per quarter." data-key="ev-goals"></textarea></div>
+    <div class="two"><div class="fg"><label class="fl">Staff member comments / response</label><textarea class="ta" placeholder="Space for the staff member to respond — give them this section during the meeting." data-key="ev-staff-notes"></textarea></div><div class="fg"><label class="fl">Follow-up date + action</label><textarea class="ta" placeholder="e.g. Check-in scheduled for August 1. Goal review at next quarterly eval." data-key="ev-followup"></textarea></div></div>
+    <div class="callout"><div class="cl">Before you close the evaluation meeting</div><p>Tell them their overall score and what it means. Ask them how they feel about the feedback. Give them a copy. Schedule the follow-up before they leave the room. An evaluation without a follow-up plan is just a form.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- RESOURCE 2: PIP -->
+<div class="panel" id="p1">
+<div class="rc">
+  <div class="rch">
+    <div><div class="rch-eye">Resource 3.2 · Staff Systems</div><div class="rch-title">Performance Improvement Plan (PIP) Guide</div><div class="rch-desc">A structured, documented path for addressing performance issues — fairly, clearly, and legally. Protect your team member and protect your program.</div></div>
+    <div class="rch-tag">As Needed</div>
+  </div>
+  <div class="rcb">
+    <div class="quote"><p>"A PIP is not a punishment. It is a documented commitment — from you and from your team member — to fix a specific problem in a specific timeframe. Done right, it gives someone a real chance. Done wrong, it just delays an inevitable termination."</p><div class="qa">— Aliya Johnson-Roberts, AJR Consulting</div></div>
+    <div class="callout"><div class="cl">When to use a PIP</div><p>A PIP is appropriate when a performance issue is <strong>specific, documented, and correctable</strong> — not for first-time minor issues, and not as a formality before termination. It is a genuine attempt to help a team member meet your standard. If you are writing a PIP just to document a firing, consult an HR professional first.</p></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Step 1 — Document the Issue</div>
+    <div class="three"><div class="fg" style="margin:0;"><label class="fl">Staff member name</label><input class="fi" type="text" placeholder="Full name" data-key="pip-name"></div><div class="fg" style="margin:0;"><label class="fl">Role</label><input class="fi" type="text" placeholder="Title" data-key="pip-role"></div><div class="fg" style="margin:0;"><label class="fl">PIP start date</label><input class="fi" type="text" placeholder="e.g. July 7, 2026" data-key="pip-start"></div></div>
+    <div class="fg"><label class="fl">The specific performance issue (be precise — not 'attitude problems,' but exact incidents)</label><textarea class="ta" style="min-height:80px;" placeholder="e.g. Staff member has been late to their assigned classroom 6 times in the past 30 days (June 1, 4, 9, 14, 20, 27). This creates an uncovered ratio situation in the infant room from 7:30–7:45am." data-key="pip-issue"></textarea></div>
+    <div class="fg"><label class="fl">Prior conversations about this issue (dates + what was discussed)</label><textarea class="ta" placeholder="e.g. Verbal warning on June 5 with Director. Documented coaching conversation on June 15 — notes on file." data-key="pip-prior"></textarea></div>
+    <div class="fg"><label class="fl">The specific policy or standard being violated</label><input class="fi" type="text" placeholder="e.g. Staff Handbook Section 4.2 — Attendance and Punctuality Policy" data-key="pip-policy"></input></div>
+
+    <div class="lav" style="margin:1rem -1.5rem 1rem;padding-left:1.5rem;">Step 2 — The Improvement Plan (30–90 days)</div>
+
+    <div class="pip-stage">
+      <div class="pip-stage-hdr"><div class="pip-num">1</div><div><div class="pip-title">The Standard to Be Met</div><div class="pip-time">What does success look like? Be specific and measurable.</div></div></div>
+      <textarea class="ta" placeholder="e.g. Staff member will arrive to their assigned classroom at or before 7:30am every scheduled workday. No more than 1 late arrival in any 30-day period. Zero uncovered ratio incidents." data-key="pip-standard"></textarea>
+    </div>
+    <div class="pip-stage">
+      <div class="pip-stage-hdr"><div class="pip-num">2</div><div><div class="pip-title">Support Provided by Management</div><div class="pip-time">What will you do to help them succeed?</div></div></div>
+      <textarea class="ta" placeholder="e.g. Weekly 15-minute check-in with director every Monday. Adjusted schedule to 7:45am start during Week 1 to allow adjustment time. Access to schedule swap process if transportation issues arise." data-key="pip-support"></textarea>
+    </div>
+    <div class="pip-stage">
+      <div class="pip-stage-hdr"><div class="pip-num">3</div><div><div class="pip-title">30-Day Checkpoint (Week 4)</div><div class="pip-time">Date: <input type="text" placeholder="____" data-key="pip-30d" style="border:none;border-bottom:1px solid var(--lgt);background:transparent;font-family:var(--fb);font-size:.8rem;width:100px;outline:none;color:var(--pd);"></div></div></div>
+      <textarea class="ta" placeholder="What improvement must be visible by Day 30 to continue employment? What is the consequence if not met?" data-key="pip-30-goal"></textarea>
+    </div>
+    <div class="pip-stage">
+      <div class="pip-stage-hdr"><div class="pip-num">4</div><div><div class="pip-title">Plan End Date + Decision Point</div><div class="pip-time">Date: <input type="text" placeholder="____" data-key="pip-end" style="border:none;border-bottom:1px solid var(--lgt);background:transparent;font-family:var(--fb);font-size:.8rem;width:100px;outline:none;color:var(--pd);"></div></div></div>
+      <textarea class="ta" placeholder="What must be true at the end of the PIP period for the employee to be considered in good standing? What happens if the standard is not met?" data-key="pip-end-goal"></textarea>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Step 3 — Consequences Clearly Stated</div>
+    <div class="fg"><label class="fl">Consequence if improvement standard is not met by the end date</label><textarea class="ta" placeholder="e.g. Failure to meet the standard outlined above will result in termination of employment. This is documented and understood by both parties." data-key="pip-consequence"></textarea></div>
+    <div class="callout"><div class="cl">After the PIP meeting</div><p>Both you and the staff member sign the document. Give them a copy. File one in their personnel file. Track the checkpoints on your calendar — do not let the dates pass without following up. A PIP that is not monitored is worthless.</p></div>
+    <div class="two"><div class="fg"><label class="fl">My notes from the PIP meeting with this staff member</label><textarea class="ta" placeholder="How did they respond? Were they receptive? Defensive? Did they commit? What is your gut telling you?" data-key="pip-meeting-notes"></textarea></div><div class="fg"><label class="fl">My follow-up calendar reminders (specific dates)</label><textarea class="ta" placeholder="Week 1 check-in: ___&#10;Week 2 check-in: ___&#10;30-day checkpoint: ___&#10;Final decision date: ___" data-key="pip-reminders"></textarea></div></div>
+  </div>
+</div>
+</div>
+
+<!-- RESOURCE 3: ONBOARDING SOP -->
+<div class="panel" id="p2">
+<div class="rc">
+  <div class="rch">
+    <div><div class="rch-eye">Resource 3.3 · Staff Systems</div><div class="rch-title">Onboarding SOP — New Hire Process</div><div class="rch-desc">Your step-by-step onboarding process from offer accepted to Day 30. Set the standard once. Run it every time.</div></div>
+    <div class="rch-tag">Every New Hire</div>
+  </div>
+  <div class="rcb">
+    <div class="quote"><p>"How you onboard a new hire tells them everything about how you run your program. Chaotic onboarding creates chaotic employees. A clear, warm, structured first month creates the team member you actually want."</p><div class="qa">— Aliya Johnson-Roberts, AJR Consulting</div></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">New Hire Info</div>
+    <div class="three"><div class="fg" style="margin:0;"><label class="fl">New hire name</label><input class="fi" type="text" placeholder="Full name" data-key="onb-name"></div><div class="fg" style="margin:0;"><label class="fl">Role</label><input class="fi" type="text" placeholder="e.g. Lead Teacher" data-key="onb-role"></div><div class="fg" style="margin:0;"><label class="fl">Start date</label><input class="fi" type="text" placeholder="e.g. August 4, 2026" data-key="onb-start"></div></div>
+    <div class="two"><div class="fg"><label class="fl">Assigned room / location</label><input class="fi" type="text" placeholder="e.g. Toddler 1 Room" data-key="onb-room"></div><div class="fg"><label class="fl">Assigned mentor / buddy</label><input class="fi" type="text" placeholder="Name of experienced staff member" data-key="onb-mentor"></div></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Pre-Start Checklist (Before Day 1)</div>
+    <div style="display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.25rem;">
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob1" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">All required clearances submitted and received</div><div style="font-size:.76rem;color:var(--gr);">Background check, child abuse clearances, FBI fingerprinting — per your state's requirements</div></div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob2" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">First aid / CPR certification verified (or scheduled)</div><div style="font-size:.76rem;color:var(--gr);">Must be current before the hire begins work</div></div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob3" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">Staff handbook sent, signed, and returned</div></div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob4" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">W-4, I-9, direct deposit, and emergency contacts completed</div></div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob5" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">Welcome message sent to new hire</div><div style="font-size:.76rem;color:var(--gr);">Warm, personal, specific — tells them what to expect on Day 1</div></div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob6" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">Classroom team notified of new hire and their role</div></div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .75rem;background:var(--off);border-radius:var(--rs);">
+        <input type="checkbox" id="ob7" onchange="save()" style="margin-top:4px;accent-color:var(--p);">
+        <div><div style="font-size:.85rem;font-weight:500;">Mentor / buddy assigned and briefed</div></div>
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Day 1 — First Impressions Set the Standard</div>
+    <div class="onb-step"><div class="onb-dot">AM</div><div class="onb-content"><div class="onb-title">Morning Welcome (First 30 Minutes)</div><textarea class="ta" placeholder="e.g. Director personally greets new hire at the door. Tour of the entire facility. Introduction to all staff present. Coffee / breakfast if possible. This moment matters more than you think." data-key="onb-d1am"></textarea></div></div>
+    <div class="onb-step"><div class="onb-dot" style="background:var(--pm);">Mid</div><div class="onb-content"><div class="onb-title">Orientation Block (Mid-Morning)</div><textarea class="ta" placeholder="e.g. Review handbook highlights (not every word — the key policies). Emergency procedures walkthrough. Review schedule and daily routines. Child enrollment and file confidentiality overview." data-key="onb-d1mid"></textarea></div></div>
+    <div class="onb-step"><div class="onb-dot" style="background:var(--g);">PM</div><div class="onb-content"><div class="onb-title">Classroom Shadow (Afternoon)</div><textarea class="ta" placeholder="e.g. Paired with mentor in assigned room. Observes first, does not lead. Director check-in at end of day — 'How was your first day? What questions do you have?'" data-key="onb-d1pm"></textarea></div></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Week 1 — Build Confidence and Clarity</div>
+    <div class="fg"><label class="fl">Training topics to cover in Week 1</label><textarea class="ta" placeholder="e.g. Active supervision policy. Licensing regulations overview. Emergency / evacuation procedures. Daily schedule and classroom routines. Parent communication standards. Attendance and time-off process." data-key="onb-w1-training"></textarea></div>
+    <div class="fg"><label class="fl">End of Week 1 check-in (Friday — 15 minutes with supervisor)</label><textarea class="ta" placeholder="Questions to ask: What is going well? What feels unclear? Is there anything you need to do your job? What surprised you this week?" data-key="onb-w1-checkin"></textarea></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">30-Day Check-In Template</div>
+    <div class="callout"><div class="cl">Purpose of the 30-day check-in</div><p>This is not a performance review. It is a two-way conversation about fit, clarity, and support. The goal is to catch small problems before they become big ones — and to reinforce that you invested in them and want them to succeed.</p></div>
+    <div class="fg"><label class="fl">What is going well since you started?</label><textarea class="ta" style="min-height:46px;" data-key="onb-30-well"></textarea></div>
+    <div class="fg"><label class="fl">Where do you feel unclear about expectations, policies, or your role?</label><textarea class="ta" style="min-height:46px;" data-key="onb-30-unclear"></textarea></div>
+    <div class="fg"><label class="fl">What do you need from me or the team to be more effective?</label><textarea class="ta" style="min-height:46px;" data-key="onb-30-need"></textarea></div>
+    <div class="fg"><label class="fl">My observations + notes from this 30-day check-in</label><textarea class="ta" placeholder="What did you observe? Is this person on track? Any early concerns? What do you need to do differently in their support?" data-key="onb-30-notes"></textarea></div>
+  </div>
+</div>
+</div>
+
+</main>
+<footer>CEO Table Membership · Resource Library · Section 03 · <a href="https://consultingwithajr.com">consultingwithajr.com</a> · © 2026 AJR Consulting</footer>
+<div class="toast" id="toast">✓ Progress saved</div>
+
+<script>
+const EVAL_AREAS=['Professionalism + Attendance','Child-to-Staff Ratio Compliance','Active Supervision','Classroom Environment + Setup','Curriculum Implementation','Family Communication','Team Collaboration','Responsiveness to Coaching','Documentation + Recordkeeping'];
+function buildEval(){
+  const b=document.getElementById('eval-body');
+  b.innerHTML='';
+  EVAL_AREAS.forEach((area,i)=>{
+    const bg=i%2?'rgba(152,149,211,.04)':'var(--w)';
+    const row=document.createElement('div');
+    row.className='eval-row';
+    row.style.background=bg;
+    row.innerHTML=`<div style="font-size:.84rem;font-weight:500;">${area}</div>${[1,2,3,4].map(s=>`<div><button class="score-btn s${s}" onclick="setScore(${i},${s},this)" data-area="${i}" data-score="${s}">${s}</button></div>`).join('')}`;
+    b.appendChild(row);
+  });
+}
+const scores={};
+function setScore(area,score,btn){
+  scores[area]=score;
+  document.querySelectorAll(`[data-area="${area}"]`).forEach(b=>{
+    b.classList.remove('sel');
+    b.className=b.className.replace(/\bsel\b/,'').trim();
+  });
+  btn.classList.add('sel');
+  const vals=Object.values(scores);
+  const avg=vals.length>0?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'—';
+  document.getElementById('ev-score').textContent=avg+' / 4.0';
+  localStorage.setItem('ajr-s03-scores',JSON.stringify(scores));
+  save();
+}
+function loadScores(){
+  try{
+    const s=JSON.parse(localStorage.getItem('ajr-s03-scores')||'{}');
+    Object.entries(s).forEach(([area,score])=>{
+      scores[area]=score;
+      const btn=document.querySelector(`[data-area="${area}"][data-score="${score}"]`);
+      if(btn) btn.classList.add('sel');
+    });
+    const vals=Object.values(scores);
+    if(vals.length>0) document.getElementById('ev-score').textContent=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+' / 4.0';
+  }catch(e){}
+}
+function show(i){
+  document.querySelectorAll('.panel').forEach((p,n)=>p.classList.toggle('active',n===i));
+  document.querySelectorAll('.nav-tab').forEach((t,n)=>t.classList.toggle('active',n===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateProg(){
+  const keys=['ev-goals','pip-standard','onb-30-notes'];
+  let done=keys.filter(k=>{const el=document.querySelector(`[data-key="${k}"]`);return el&&el.value.trim();}).length;
+  const pct=Math.round(done/3*100);
+  document.getElementById('op-fill').style.width=pct+'%';
+  document.getElementById('op-count').textContent=done+' of 3 resources';
+  document.getElementById('hdr-pct').textContent=pct+'%';
+}
+let st;
+function save(){
+  clearTimeout(st);st=setTimeout(()=>{
+    const s={};
+    document.querySelectorAll('[data-key]').forEach(el=>s[el.dataset.key]=el.value);
+    document.querySelectorAll('input[type=checkbox]').forEach(cb=>s[cb.id]=cb.checked);
+    localStorage.setItem('ajr-s03',JSON.stringify(s));
+    const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);
+    updateProg();
+  },500);
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem('ajr-s03')||'{}');
+    Object.entries(s).forEach(([k,v])=>{
+      const el=document.querySelector(`[data-key="${k}"]`)||document.getElementById(k);
+      if(!el)return;
+      if(el.type==='checkbox') el.checked=v; else el.value=v;
+    });
+    updateProg();
+  }catch(e){}
+}
+document.querySelectorAll('[data-key],input[type=checkbox]').forEach(el=>el.addEventListener('input',save));
+buildEval();load();loadScores();
+</script>
+</body>
+</html>
